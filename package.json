@@ -1,32 +1,11 @@
 {
-  "name": "portfolio",
-  "version": "2.0.0",
-  "main": "app.js",
+  "name": "portfolio-mern",
+  "version": "1.0.0",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js",
-    "dev:client": "npm run dev --prefix client",
-    "build": "npm run build --prefix client",
-    "typecheck": "npm run typecheck --prefix client",
-    "test": "npm test --prefix client"
-  },
-  "keywords": ["portfolio", "express", "mongodb"],
-  "author": "Shaik Mahammad Tarik",
-  "license": "ISC",
-  "description": "Production-ready portfolio website with CRUD messaging",
-  "dependencies": {
-    "body-parser": "^2.2.0",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "ejs": "^3.1.10",
-    "express": "^5.1.0",
-    "express-rate-limit": "^7.5.0",
-    "express-session": "^1.18.1",
-    "helmet": "^8.1.0",
-    "mongoose": "^8.17.2",
-    "morgan": "^1.10.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.0"
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd server && npm run build && cd ../client && npm run build",
+    "start": "cd server && npm start",
+    "install:all": "cd common && npm install && cd ../server && npm install && cd ../client && npm install"
   }
 }

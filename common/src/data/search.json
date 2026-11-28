@@ -1,0 +1,15 @@
+{
+  "minQueryLength": 2,
+  "maxQueryLength": 100,
+  "maxResults": 20,
+  "graphqlTimeoutMs": 2000,
+  "categories": {
+    "about": "About",
+    "project": "Project",
+    "skill": "Skill",
+    "education": "Education",
+    "experience": "Experience",
+    "certification": "Certification",
+    "achievement": "Achievement"
+  }
+}

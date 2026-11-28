@@ -1,0 +1,47 @@
+{
+  "name": "@portfolio/common",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./src/index.ts",
+      "require": "./dist/index.js",
+      "default": "./src/index.ts"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "import": "./src/data/index.ts",
+      "require": "./dist/data/index.js",
+      "default": "./src/data/index.ts"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./src/client/index.ts",
+      "require": "./dist/client/index.js",
+      "default": "./src/client/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.6",
+    "react": "^19.2.6",
+    "typescript": "^6.0.2"
+  }
+}

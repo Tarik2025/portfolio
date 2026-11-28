@@ -1,72 +1,139 @@
 import { useState } from "react";
-import * as Dialog from "@radix-ui/react-dialog";
-import { Link, NavLink } from "react-router-dom";
-import { Menu, MoveUpRight, X } from "lucide-react";
-import { navigation } from "../data/portfolio";
-import { Button } from "./ui/button";
-import ThemeSwitcher from "./ThemeSwitcher";
+import { Link, useLocation } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { HiMenu, HiX } from "react-icons/hi";
+
+const links = [
+  { path: "/", label: "Home" },
+  { path: "/about", label: "About" },
+  { path: "/education", label: "Education" },
+  { path: "/internships", label: "Internships" },
+  { path: "/skills", label: "Skills" },
+  { path: "/projects", label: "Projects" },
+  { path: "/certifications", label: "Certifications" },
+  { path: "/resume", label: "Resume" },
+  { path: "/contact", label: "Contact" },
+];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   return (
-    <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
-    <header className="sticky top-0 z-50 border-b border-[var(--page-border)] bg-[var(--page-bg)]/80 backdrop-blur-xl transition-colors duration-[1500ms]">
-      <div className="mx-auto flex min-h-16 max-w-7xl flex-nowrap items-center justify-between gap-x-3 px-3 py-3 sm:px-4 lg:px-8">
-        <Link to="/" className="group flex shrink-0 items-center gap-2.5 font-semibold tracking-tight text-[var(--page-fg)]" onClick={() => setMenuOpen(false)}>
-          <span className="grid size-9 place-items-center rounded-xl bg-[var(--page-fg)] text-xs font-bold text-[var(--page-bg)] transition-transform group-hover:rotate-6">MT</span>
-          <span className="hidden text-sm sm:inline">Mahammad Tarik</span>
-        </Link>
-        <nav aria-label="Header navigation" className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-x-0.5 whitespace-nowrap lg:flex">
-          {navigation.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({ isActive }) => `shrink-0 rounded-lg px-1 py-2 text-[11px] font-medium transition xl:px-1.5 xl:text-xs hover:bg-[var(--page-accent-soft)] hover:text-[var(--page-accent)] ${isActive ? "text-[var(--page-accent)]" : "text-[var(--page-muted)]"}`}>
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <ThemeSwitcher />
-          <Dialog.Trigger asChild>
-            <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--page-border)] px-2.5 text-sm font-semibold text-[var(--page-fg)] transition hover:bg-[var(--page-accent-soft)] sm:px-4" aria-label="Open navigation">
-              <Menu size={19} aria-hidden="true" /><span className="hidden sm:inline">Menu</span>
-            </button>
-          </Dialog.Trigger>
+    <>
+      <motion.nav
+        initial={{ y: -80 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+        className="fixed top-0 w-full z-50 bg-[#0a1628]/95 backdrop-blur-xl border-b border-cyan-500/10 shadow-[0_4px_30px_rgba(0,200,255,0.05)]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+          <Link to="/" className="flex items-center gap-2.5 font-bold text-lg text-white hover:text-cyan-400 transition-colors duration-200">
+            <motion.img
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              src="/images/tlogo.jpg"
+              alt="Logo"
+              className="w-9 h-9 rounded-full object-cover ring-2 ring-cyan-500/30"
+            />
+            <span className="hidden sm:inline">MyPortfolio</span>
+          </Link>
+
+          {/* Desktop */}
+          <div className="hidden lg:flex items-center gap-0.5">
+            {links.map(l => (
+              <Link key={l.path} to={l.path}
+                className={`relative px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all duration-200 ${
+                  location.pathname === l.path
+                    ? "text-cyan-400"
+                    : "text-gray-400 hover:text-white hover:bg-white/5"
+                }`}>
+                {l.label}
+                {location.pathname === l.path && (
+                  <motion.div
+                    layoutId="activeNav"
+                    className="absolute inset-0 bg-cyan-400/10 border border-cyan-500/20 rounded-lg -z-10"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                  />
+                )}
+              </Link>
+            ))}
+          </div>
+
+          {/* Mobile toggle */}
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            className="lg:hidden text-2xl text-gray-300 hover:text-white transition"
+            onClick={() => setOpen(true)}
+          >
+            <HiMenu />
+          </motion.button>
         </div>
-      </div>
-    </header>
-    <div ref={setPortalContainer} />
-    <Dialog.Portal container={portalContainer}>
-      <Dialog.Overlay className="navigation-backdrop fixed inset-0 z-[70] bg-slate-950/55 backdrop-blur-sm" />
-      <Dialog.Content className="navigation-sidebar fixed inset-y-0 right-0 z-[80] flex h-dvh w-[calc(100%-16px)] max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-[var(--page-border)] bg-[var(--page-bg)] p-6 text-[var(--page-fg)] shadow-2xl">
-        <div className="flex items-center justify-between gap-4">
-          <Dialog.Title className="text-lg font-semibold">Explore my world</Dialog.Title>
-          <Dialog.Close asChild>
-            <button type="button" aria-label="Close navigation" className="grid size-10 shrink-0 place-items-center rounded-xl border border-[var(--page-border)] transition hover:bg-[var(--page-accent-soft)]"><X size={19} aria-hidden="true" /></button>
-          </Dialog.Close>
-        </div>
-        <Dialog.Description className="mt-2 text-xs leading-6 text-[var(--page-muted)]">Choose a chapter in the engineering journey.</Dialog.Description>
-        <nav className="my-6 flex flex-col gap-1" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              onClick={() => setMenuOpen(false)}
-              className={({ isActive }) => `rounded-xl px-4 py-3 text-sm font-medium transition hover:bg-[var(--page-accent-soft)] hover:text-[var(--page-accent)] ${isActive ? "bg-[var(--page-accent-soft)] text-[var(--page-accent)]" : "text-[var(--page-muted)]"}`}
+      </motion.nav>
+
+      {/* Mobile sidebar overlay */}
+      <AnimatePresence>
+        {open && (
+          <div className="fixed inset-0 z-[100] lg:hidden">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+            />
+
+            {/* Sidebar */}
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="absolute top-0 left-0 h-full w-64 bg-[#0a1628] border-r border-cyan-500/15 shadow-2xl shadow-cyan-500/5"
             >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="mt-auto flex flex-col items-start gap-5 border-t border-[var(--page-border)] pt-5">
-          <ThemeSwitcher />
-          <Button asChild size="sm">
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>Let&apos;s talk <MoveUpRight size={14} aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </Dialog.Content>
-    </Dialog.Portal>
-    </Dialog.Root>
+              {/* Header */}
+              <div className="flex items-center justify-between px-5 h-16 border-b border-cyan-500/10">
+                <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2 text-white font-bold">
+                  <img src="/images/tlogo.jpg" alt="Logo" className="w-8 h-8 rounded-full object-cover ring-2 ring-cyan-500/30" />
+                  MyPortfolio
+                </Link>
+                <motion.button whileTap={{ scale: 0.8, rotate: 90 }} onClick={() => setOpen(false)} className="text-2xl text-gray-400 hover:text-white transition">
+                  <HiX />
+                </motion.button>
+              </div>
+
+              {/* Links */}
+              <div className="flex flex-col py-4 px-3 gap-1">
+                {links.map((l, i) => (
+                  <motion.div
+                    key={l.path}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05, duration: 0.3 }}
+                  >
+                    <Link to={l.path} onClick={() => setOpen(false)}
+                      className={`block px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                        location.pathname === l.path
+                          ? "text-cyan-400 bg-cyan-400/10 border border-cyan-500/20 shadow-[0_0_15px_rgba(0,230,255,0.05)]"
+                          : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
+                      }`}>
+                      {l.label}
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Bottom */}
+              <div className="absolute bottom-6 left-0 right-0 px-5">
+                <div className="bg-cyan-500/5 border border-cyan-500/15 rounded-xl p-4 text-center">
+                  <p className="text-gray-500 text-xs">© 2025 Shaik Mahammad Tarik</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

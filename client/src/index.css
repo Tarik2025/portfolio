@@ -1,110 +1,103 @@
 @import "tailwindcss";
+@source "../../common/src";
+
+@custom-variant motion-off (&:where([data-motion="off"] *));
+
+@theme {
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-editorial: Georgia, "Times New Roman", serif;
+  --animate-fade-in: fade-in 600ms ease-out both;
+  --animate-slide-up: slide-up 600ms ease-out both;
+  --animate-slide-left: slide-left 600ms ease-out both;
+  --animate-slide-right: slide-right 600ms ease-out both;
+  --animate-scale-in: scale-in 500ms ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 26s linear infinite alternate;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-gradient: gradient-shift 3s ease infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-sun-corona: sun-corona 13s linear infinite;
+  --animate-sun-corona-fast: sun-corona 3.4s linear infinite;
+  --animate-sun-surface-spin: sun-surface-spin 22s linear infinite;
+  --animate-sun-surface-fast: sun-surface-spin 12s linear infinite;
+  --animate-sun-surface-pulse: sun-surface-pulse 4.2s ease-in-out infinite;
+  --animate-sun-surface: sun-surface-spin 22s linear infinite, sun-surface-pulse 4.2s ease-in-out infinite;
+  --animate-plasma-flow-fast: plasma-flow 2.4s ease-in-out infinite alternate;
+  --animate-moon-surface-spin: moon-surface-spin 64s linear infinite;
+  --animate-plasma-pulse: plasma-pulse 3.8s ease-in-out infinite alternate;
+  --animate-plasma-flow: plasma-flow 4.5s ease-in-out infinite alternate;
+  --animate-sidebar-in: sidebar-in 280ms ease-out;
+  --animate-sidebar-out: sidebar-out 200ms ease-in;
+  --animate-backdrop-in: backdrop-in 280ms ease-out;
+  --animate-flow-packet: flow-packet 3s ease-in-out infinite;
+  --animate-galaxy-spin: galaxy-spin 42s linear infinite;
+  --animate-galaxy-spin-slow: galaxy-spin 60s linear infinite reverse;
+  --animate-galaxy-counter: galaxy-counter 42s linear infinite;
+  --animate-galaxy-counter-slow: galaxy-counter 60s linear infinite reverse;
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slide-left { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slide-right { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes scale-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes drift { from { transform: translateX(-8px); } to { transform: translateX(26px); } }
+  @keyframes twinkle { 0%, 100% { opacity: .3; transform: scale(.82); } 50% { opacity: 1; transform: scale(1.18); } }
+  @keyframes glow { from { box-shadow: 0 0 20px rgba(0,200,255,.1); } to { box-shadow: 0 0 50px rgba(0,200,255,.3); } }
+  @keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes shimmer { from { background-position: 180% 0; } to { background-position: -180% 0; } }
+  @keyframes sun-corona { to { transform: rotate(360deg); } }
+  @keyframes sun-surface-spin { to { transform: rotate(360deg); } }
+  @keyframes sun-surface-pulse { 50% { filter: saturate(1.85) contrast(1.25) brightness(1.3); } }
+  @keyframes moon-surface-spin { to { transform: rotate(360deg); } }
+  @keyframes plasma-pulse { from { opacity: .5; transform: scale(.98); } to { opacity: 1; transform: scale(1.045); } }
+  @keyframes plasma-flow { from { transform: rotate(-4deg) scale(.98); opacity: .46; } to { transform: rotate(4deg) scale(1.04); opacity: .9; } }
+  @keyframes sidebar-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes sidebar-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+  @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes flow-packet { 0%, 15% { transform: translateX(-120%); } 65%, 100% { transform: translateX(120%); } }
+  @keyframes galaxy-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes galaxy-counter { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+}
 
 @layer base {
+  :focus-visible {
+    outline: 3px solid var(--page-accent, #2563eb);
+    outline-offset: 3px;
+  }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
-    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
+
   * {
     -webkit-tap-highlight-color: transparent;
   }
+
   ::selection {
-    background-color: rgba(0, 230, 255, 0.3);
+    background-color: rgba(0, 230, 255, .3);
     color: #fff;
   }
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #0a1628;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #1a3a5c;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #00b8d4;
-  }
-}
 
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-out both;
-  }
-  .animate-slide-up {
-    animation: slideUp 0.6s ease-out both;
-  }
-  .animate-slide-left {
-    animation: slideLeft 0.6s ease-out both;
-  }
-  .animate-slide-right {
-    animation: slideRight 0.6s ease-out both;
-  }
-  .animate-scale-in {
-    animation: scaleIn 0.5s ease-out both;
-  }
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradientShift 3s ease infinite;
-  }
-  .stagger-1 { animation-delay: 0.1s; }
-  .stagger-2 { animation-delay: 0.2s; }
-  .stagger-3 { animation-delay: 0.3s; }
-  .stagger-4 { animation-delay: 0.4s; }
-  .stagger-5 { animation-delay: 0.5s; }
-  .stagger-6 { animation-delay: 0.6s; }
-  .stagger-7 { animation-delay: 0.7s; }
-  .stagger-8 { animation-delay: 0.8s; }
-}
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a1628; }
+  ::-webkit-scrollbar-thumb { background: #1a3a5c; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00b8d4; }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideLeft {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideRight {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.85); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes glow {
-  from { box-shadow: 0 0 20px rgba(0, 200, 255, 0.1); }
-  to { box-shadow: 0 0 50px rgba(0, 200, 255, 0.3); }
-}
-
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+    }
+  }
 }

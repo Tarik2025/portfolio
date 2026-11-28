@@ -14,3 +14,9 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Responsive E2E checks
+
+Install the Chromium browser once with `npx playwright install chromium`. Run `npm run check:e2e`
+to typecheck the Playwright files and `npm run test:e2e` to check the public routes across the
+configured mobile, tablet, and desktop viewport sizes. Playwright starts Vite on port 4173.

@@ -7,7 +7,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': 'http://localhost:5000',
-      '/uploads': 'http://localhost:5000'
+      '/uploads': 'http://localhost:5000',
+      '/Resume.pdf': 'http://localhost:5000',
+      '/images': 'http://localhost:5000',
+      '/Pdfs': 'http://localhost:5000',
+      '/certificates': 'http://localhost:5000'
     }
   }
 })

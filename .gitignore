@@ -1,6 +1,6 @@
 node_modules/
 client/dist/
-server/uploads/*
-!server/uploads/.gitkeep
+server/media/uploads/*
+!server/media/uploads/.gitkeep
 .env
 *.log

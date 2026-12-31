@@ -1,3 +1,4 @@
+import { AdminControls } from "../components/AdminControls";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
@@ -39,6 +40,7 @@ export default function ProjectDetailPage() {
       />
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-[.72fr_1.28fr] lg:px-8">
         <aside className="h-fit rounded-3xl border border-[var(--page-border)] bg-[var(--page-panel)] p-6">
+          <div className="mb-4"><AdminControls section="projects" id={project.slug} /></div>
           <PortfolioImage className="mb-5 aspect-video w-full rounded-2xl object-cover" src={project.image} fallbackSrc={heroImages.computing.src} alt={project.imageAlt} />
           <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--page-accent)]">Built with</p>
           <div className="mt-3 flex flex-wrap gap-2">{project.stack.map((item) => <span key={item} className="rounded-full border border-[var(--page-border)] px-3 py-1.5 text-[10px]">{item}</span>)}</div>

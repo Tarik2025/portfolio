@@ -1,3 +1,4 @@
+import { AdminControls } from "../components/AdminControls";
 import { motion } from "framer-motion";
 import SkillIcon from "../components/SkillIcon";
 import { useLayoutEffect, useRef } from "react";
@@ -67,6 +68,7 @@ export default function HomePage() {
               {(content) => content && <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .16 }} className="text-sm leading-7 text-[var(--page-muted)] sm:text-base">{content.description}</motion.p>}
             </ApiResourceView>
           </div>
+          <div className="mt-4"><AdminControls section="home" id="current" label="home text" canDelete={false} /></div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild><Link to="/about">About me <ArrowDown size={15}/></Link></Button>
             <Button asChild variant="soft"><a href={contact.resume} download>View resume <Download size={15}/></a></Button>

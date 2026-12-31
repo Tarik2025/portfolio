@@ -1,3 +1,4 @@
+import { AdminAdd, AdminControls } from "../components/AdminControls";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import PageHero from "../components/PageHero";
@@ -41,6 +42,8 @@ export default function SkillsPage() {
                 <p className="sr-only" aria-live="polite" aria-atomic="true">
                   Showing {filteredSkills.length} {filteredSkills.length === 1 ? "skill" : "skills"}
                 </p>
+                <AdminAdd section="skills" />
+                <div className="mb-5 flex flex-wrap gap-2">{[...new Map(skills.map((skill) => [skill.category, skill.slug.slice(0, skill.slug.lastIndexOf("-"))])).entries()].map(([name, recordId]) => <AdminControls key={recordId} section="skills" id={recordId} label={name} />)}</div>
                 <div className="relative rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-panel)] p-5 sm:p-8">
                   <div className="group relative mx-auto my-12 aspect-square w-full max-w-[620px]" role="group" aria-label="Interactive skills diagram" aria-describedby="skills-diagram-help">
                     <div className="absolute left-1/2 top-1/2 grid size-[clamp(72px,16%,110px)] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[var(--page-accent)] bg-[var(--page-bg)] text-center text-[clamp(8px,1.5vw,11px)] font-extrabold tracking-[.12em] text-[var(--page-accent)] shadow-[0_0_45px_var(--page-accent-soft)]"><span>MAHAMMAD<br />TARIK</span></div>

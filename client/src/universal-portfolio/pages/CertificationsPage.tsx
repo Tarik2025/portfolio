@@ -1,3 +1,4 @@
+import { AdminAdd, AdminControls } from "../components/AdminControls";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Award, ExternalLink } from "lucide-react";
 import PageHero from "../components/PageHero";
@@ -32,6 +33,7 @@ export default function CertificationsPage() {
         >
           {(certifications) => (
             <>
+              <AdminAdd section="certifications" />
               <SectionHeading
                 eyebrow={`${certifications.length} certifications`}
                 title="Professional learning"
@@ -77,6 +79,7 @@ export default function CertificationsPage() {
                     {certification.skills.map((skill) => <span key={skill} className="rounded-full border border-[var(--page-border)] px-2.5 py-1 text-[9px]">{skill}</span>)}
                   </div>
                   {certificateHref && <Link to={`/certifications/${certificationSlug(certification.title)}`} className="mt-5 inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--page-accent)] hover:underline">View certificate <ArrowUpRight size={13} /></Link>}
+                  <div className="mt-4"><AdminControls section="certifications" id={certification.id} /></div>
                 </div>
                     </article>
                   );

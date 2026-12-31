@@ -1,3 +1,4 @@
+import { AdminControls } from "../components/AdminControls";
 import { ArrowDownToLine, ArrowLeft, ExternalLink } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import ApiResourceView from "../components/ApiResourceView";
@@ -27,6 +28,7 @@ export default function CertificationDetailPage() {
       {state.status === "fallback" && notice}
       <Link to="/certifications" className={button}><ArrowLeft size={14} /> All certifications</Link>
       <header className="mt-8">
+        <div className="mb-4"><AdminControls section="certifications" id={certification.id} /></div>
         <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--page-accent)]">{certification.issuer}{certification.period ? ` · ${certification.period}` : ""}</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">{certification.title}</h1>
         {certification.summary && <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--page-muted)]">{certification.summary}</p>}

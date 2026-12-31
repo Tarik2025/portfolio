@@ -1,3 +1,4 @@
+import { AdminAdd, AdminControls } from "../components/AdminControls";
 import { useState } from "react";
 import ProjectCard from "../components/ProjectCard";
 import PageHero from "../components/PageHero";
@@ -16,6 +17,7 @@ export default function ProjectsPage() {
     <main>
       <PageHero eyebrow="Selected projects" title="Projects, research," accent="and applied work." visual="grid" image={heroImages.projects} description="Selected work across software development, research, and problem-solving. Open a case study to review the context, approach, and results." />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <AdminAdd section="projects" />
         <SectionHeading eyebrow="Project portfolio" title="Selected projects" accent="and case studies." />
         <ApiResourceView
           state={state}
@@ -35,7 +37,7 @@ export default function ProjectsPage() {
                 <p className="sr-only" aria-live="polite" aria-atomic="true">
                   Showing {filtered.length} {filtered.length === 1 ? "project" : "projects"}
                 </p>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((project, index) => <div key={project.slug} className="flex flex-col gap-2"><ProjectCard project={project} index={index} /><AdminControls section="projects" id={project.slug} /></div>)}</div>
               </>
             );
           }}

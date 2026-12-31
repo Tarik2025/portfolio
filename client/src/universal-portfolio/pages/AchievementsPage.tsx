@@ -1,3 +1,4 @@
+import { AdminAdd, AdminControls } from "../components/AdminControls";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Award, BriefcaseBusiness, Frame, Target } from "lucide-react";
@@ -47,6 +48,7 @@ function AchievementCard({ achievement, index }: { achievement: Achievement; ind
       <p className="mt-6 text-4xl font-semibold tracking-[-.06em] text-[var(--page-accent)]">{achievement.value === null ? "✓" : count.toLocaleString()}{achievement.suffix}</p>
       <h3 className="mt-2 text-sm font-semibold">{achievement.label}</h3>
       <p className="mt-2 text-[10px] leading-5 text-[var(--page-muted)]">{achievement.detail}</p>
+      <div className="mt-3"><AdminControls section="achievements" id={achievement.id} /></div>
     </motion.article>
   );
 }
@@ -58,6 +60,7 @@ export default function AchievementsPage() {
     <main>
       <PageHero eyebrow="Achievements and results" title="Selected achievements" accent="and outcomes." visual="sun" image={heroImages.achievements} description="Selected results from research, projects, and professional experience." />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <AdminAdd section="achievements" />
         <SectionHeading eyebrow="Results and recognition" title="Selected" accent="results." />
         <ApiResourceView
           state={state}

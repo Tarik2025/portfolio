@@ -18,6 +18,7 @@ function getPageName(pathname: string) {
   if (pathname.startsWith("/experience/")) return "Experience details";
   if (pathname.startsWith("/projects/")) return "Project details";
   if (pathname === "/admin") return "Admin sign in";
+  if (pathname.startsWith("/admin/edit/")) return "Admin editor";
   if (pathname === "/admin/dashboard") return "Admin dashboard";
   return "Page not found";
 }

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
 import { FiEye, FiEyeOff, FiLock, FiMail, FiShield } from "react-icons/fi";
@@ -36,6 +36,8 @@ export default function AdminLogin() {
     }
     setLoading(false);
   };
+
+  if (localStorage.getItem("token")) return <Navigate to="/admin/dashboard" replace />;
 
   return (
     <main className="relative grid min-h-[75vh] place-items-center overflow-hidden px-4 py-16">

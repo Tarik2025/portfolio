@@ -1,3 +1,4 @@
+import { AdminAdd, AdminControls } from "../components/AdminControls";
 import { BookOpen } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
@@ -21,6 +22,7 @@ export default function EducationPage() {
         description="Education and technical projects that shaped my approach to engineering."
       />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <AdminAdd section="education" />
         <SectionHeading eyebrow="Education" title="Academic" accent="background." />
         <ApiResourceView
           state={state}
@@ -34,6 +36,7 @@ export default function EducationPage() {
               {records.map((record) => (
                 <article key={record.id} className="rounded-3xl border border-[var(--page-border)] bg-[var(--page-panel)] p-6">
                   <span className="grid size-11 place-items-center rounded-2xl bg-[var(--page-accent-soft)] text-[var(--page-accent)]"><BookOpen size={19} /></span>
+                  <div className="mt-4"><AdminControls section="education" id={record.id} /></div>
                   <p className="mt-5 text-[9px] font-bold uppercase tracking-widest text-[var(--page-accent)]">{record.period}</p>
                   <h2 className="mt-2 text-xl font-semibold">{record.school}</h2>
                   <p className="mt-2 text-sm leading-6 text-[var(--page-muted)]">{record.degree}</p>

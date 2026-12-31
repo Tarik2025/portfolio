@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Menu, MoveUpRight, Search, X } from "lucide-react";
+import { Menu, MoveUpRight, Search, ShieldCheck, X } from "lucide-react";
 import { SEARCH_CONFIG } from "@portfolio/common";
 import { SearchInput } from "@portfolio/common/client";
 import { navigation } from "../data/portfolio";
@@ -14,6 +14,11 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const openedAtPathname = useRef(location.pathname);
+
+  // Only the signed-in owner sees the Admin links. Sign in by visiting /admin.
+  const signedIn = Boolean(window.localStorage.getItem("token"));
+  const adminPath = "/admin/dashboard";
+  const onAdmin = location.pathname.startsWith("/admin");
 
   function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,9 +40,9 @@ export default function Navbar() {
       <div className="mx-auto flex min-h-16 max-w-7xl flex-nowrap items-center justify-between gap-x-3 px-3 py-3 sm:px-4 lg:px-8">
         <Link to="/" className="group flex shrink-0 items-center gap-2.5 font-semibold tracking-tight text-[var(--page-fg)]" onClick={() => setMenuOpen(false)}>
           <span className="grid size-9 place-items-center rounded-xl bg-[var(--page-fg)] text-xs font-bold text-[var(--page-bg)] transition-transform group-hover:rotate-6">MT</span>
-          <span className="hidden text-sm sm:inline">Mahammad Tarik</span>
+          <span className="hidden text-sm sm:inline xl:hidden 2xl:inline">Mahammad Tarik</span>
         </Link>
-        <nav aria-label="Header navigation" className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-x-0.5 whitespace-nowrap lg:flex">
+        <nav aria-label="Header navigation" className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-x-0.5 whitespace-nowrap xl:flex">
           {navigation.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({ isActive }) => `shrink-0 rounded-lg px-1 py-2 text-[11px] font-medium transition xl:px-1.5 xl:text-xs hover:bg-[var(--page-accent-soft)] hover:text-[var(--page-accent)] ${isActive ? "text-[var(--page-accent)]" : "text-[var(--page-muted)]"}`}>
               {item.label}
@@ -60,6 +65,12 @@ export default function Navbar() {
             </button>
           </form>
           <ThemeSwitcher />
+          {signedIn && (
+          <Link to={adminPath} aria-label="Admin" title="Admin" aria-current={onAdmin ? "page" : undefined}
+            className={`grid size-10 shrink-0 place-items-center rounded-xl border transition hover:bg-[var(--page-accent-soft)] ${onAdmin ? "border-[var(--page-accent)] bg-[var(--page-accent-soft)] text-[var(--page-accent)]" : "border-[var(--page-border)] text-[var(--page-fg)]"}`}>
+            <ShieldCheck size={18} aria-hidden="true" />
+          </Link>
+          )}
           <Dialog.Trigger asChild>
             <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--page-border)] px-2.5 text-sm font-semibold text-[var(--page-fg)] transition hover:bg-[var(--page-accent-soft)] sm:px-4" aria-label="Open navigation">
               <Menu size={19} aria-hidden="true" /><span className="hidden sm:inline">Menu</span>
@@ -99,6 +110,7 @@ export default function Navbar() {
         </nav>
         <div className="mt-auto flex flex-col items-start gap-5 border-t border-[var(--page-border)] pt-5">
           <ThemeSwitcher />
+{signedIn && <Link to={adminPath} onClick={() => setMenuOpen(false)} className="flex w-full items-center gap-2 rounded-xl border border-[var(--page-border)] px-4 py-3 text-sm font-medium transition hover:bg-[var(--page-accent-soft)]"><ShieldCheck size={16} aria-hidden="true" /> Admin</Link>}
           <Button asChild size="sm">
             <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact me <MoveUpRight size={14} aria-hidden="true" /></Link>
           </Button>

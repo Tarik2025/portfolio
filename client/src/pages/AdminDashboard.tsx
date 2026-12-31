@@ -1,13 +1,12 @@
-import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiAward, FiBook, FiBriefcase, FiCheck, FiCode, FiEdit2, FiHome, FiLayers, FiLogOut, FiMail, FiPlus, FiSearch, FiShield, FiStar, FiTrash2, FiUpload, FiX } from "react-icons/fi";
+import { FiAward, FiBook, FiBriefcase, FiCheck, FiCode, FiEdit2, FiHome, FiLayers, FiLogOut, FiMail, FiPlus, FiSearch, FiShield, FiStar, FiTrash2, FiUpload } from "react-icons/fi";
 import api from "../api";
 
-type Value = string | number | boolean | string[] | undefined;
-type Item = Record<string, Value> & { id: string };
+export type Value = string | number | boolean | string[] | undefined;
+export type Item = Record<string, Value> & { id: string };
 type Kind = "text" | "long" | "list" | "number" | "file";
 type Field = [key: string, label: string, kind?: Kind, required?: boolean];
 
@@ -20,7 +19,7 @@ interface Section {
   fields: Field[];
 }
 
-const SECTIONS: Section[] = [
+export const SECTIONS: Section[] = [
   { name: "Messages", icon: FiMail, path: "/api/messages", title: "name", subtitle: "email", fields: [] },
   { name: "Projects", icon: FiCode, path: "/api/projects", title: "title", subtitle: "description", fields: [["title", "Title", "text", true], ["description", "Description", "long", true], ["image", "Image", "file"], ["tech", "Tech", "list"], ["skills", "Skills"], ["githubUrl", "GitHub URL"], ["liveUrl", "Live URL"], ["order", "Order", "number"]] },
   { name: "Skills", icon: FiLayers, path: "/api/skills", title: "category", subtitle: "items", fields: [["category", "Category", "text", true], ["icon", "Icon", "file"], ["items", "Items", "list"], ["order", "Order", "number"]] },
@@ -37,10 +36,10 @@ const primary = "inline-flex items-center justify-center gap-2 rounded-xl bg-[va
 const ghost = "inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--page-border)] px-4 py-2.5 text-sm font-medium transition hover:border-[var(--page-accent)]";
 const icon = "grid size-10 place-items-center rounded-xl border border-[var(--page-border)] transition hover:-translate-y-0.5";
 
-const errorText = (error: unknown, fallback: string) =>
+export const errorText = (error: unknown, fallback: string) =>
   (axios.isAxiosError<{ msg?: string }>(error) && error.response?.data?.msg) || fallback;
 
-async function loadSection(section: Section): Promise<Item[]> {
+export async function loadSection(section: Section): Promise<Item[]> {
   if (section.name === "Certifications" || section.name === "Achievements") {
     const { data } = await api.get("/api/certifications");
     return data.data[section.name.toLowerCase()];
@@ -53,13 +52,13 @@ async function loadSection(section: Section): Promise<Item[]> {
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const [records, setRecords] = useState<Record<string, Item[]>>({});
-  const [active, setActive] = useState("Messages");
+  const [params, setParams] = useSearchParams();
+  const active = SECTIONS.some((entry) => entry.name === params.get("section")) ? params.get("section")! : "Messages";
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
-  const [editing, setEditing] = useState<Item | "new" | null>(null);
-  const [removing, setRemoving] = useState<{ target: string; label: string } | null>(null);
   const [toast, setToast] = useState<{ msg: string; ok: boolean; id: number } | null>(null);
 
+  const open = (id: string, remove = false) => navigate(`/admin/edit/${active.toLowerCase()}/${id}${remove ? "?delete=1" : ""}`, { state: { from: `/admin/dashboard?section=${active}` } });
   const section = SECTIONS.find((entry) => entry.name === active)!;
   const items = records[active] ?? [];
   const visible = items.filter((item) => JSON.stringify(item).toLowerCase().includes(query.toLowerCase()));
@@ -74,7 +73,11 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     if (!localStorage.getItem("token")) { navigate("/admin"); return; }
-    api.get("/api/auth/check").then(refresh).catch(() => { localStorage.removeItem("token"); navigate("/admin"); });
+    api.get("/api/auth/check").then(refresh).catch((error) => {
+      // Only a rejected token signs out; a slow or unreachable server must not.
+      if (axios.isAxiosError(error) && error.response?.status === 401) { localStorage.removeItem("token"); navigate("/admin"); }
+      else { setLoading(false); notify("Could not reach the server. Refresh to try again.", false); }
+    });
   }, [navigate, refresh]);
 
   useEffect(() => {
@@ -82,18 +85,6 @@ export default function AdminDashboard() {
     const timer = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(timer);
   }, [toast]);
-
-  const save = async (values: Record<string, Value>) => {
-    try {
-      const existing = editing !== "new" && editing;
-      if (active === "Home") await api.put(section.path, values);
-      else if (existing) await api.put(`${section.path}/${existing.id}`, values);
-      else await api.post(section.path, values);
-      setEditing(null);
-      notify(existing ? "Changes saved" : "Created");
-      await refresh();
-    } catch (error) { notify(errorText(error, "Could not save"), false); }
-  };
 
   const markRead = async (id: string) => {
     try { await api.put(`/api/messages/${id}/read`); await refresh(); }
@@ -116,7 +107,7 @@ export default function AdminDashboard() {
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {SECTIONS.slice(0, 7).concat(SECTIONS[7]).map((entry, i) => (
           <motion.button key={entry.name} type="button" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} whileHover={{ y: -4 }} whileTap={{ scale: 0.97 }}
-            onClick={() => { setActive(entry.name); setEditing(null); setQuery(""); }} aria-pressed={active === entry.name}
+            onClick={() => { setParams({ section: entry.name }, { replace: true }); setQuery(""); }} aria-pressed={active === entry.name}
             className={`${card} relative overflow-hidden p-4 text-left`}>
             {active === entry.name && <motion.span layoutId="active-section" className="absolute inset-0 rounded-2xl border-2 border-[var(--page-accent)] bg-[var(--page-accent-soft)]" />}
             <span className="relative flex items-center justify-between">
@@ -135,7 +126,7 @@ export default function AdminDashboard() {
           <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--page-muted)]" />
           <input className={`${input} pl-11`} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${active.toLowerCase()}`} aria-label={`Search ${active}`} />
         </label>
-        {active !== "Messages" && (active !== "Home" || items.length === 0) && <button type="button" className={primary} onClick={() => setEditing("new")}><FiPlus /> Add new</button>}
+        {active !== "Messages" && (active !== "Home" || items.length === 0) && <button type="button" className={primary} onClick={() => open("new")}><FiPlus /> Add new</button>}
       </div>
 
       {loading ? (
@@ -154,9 +145,9 @@ export default function AdminDashboard() {
                 </div>
                 <div className="flex gap-2">
                   {active === "Messages" && !item.isRead && <button type="button" className={icon} onClick={() => markRead(item.id)} aria-label="Mark as read" title="Mark as read"><FiCheck /></button>}
-                  {active !== "Messages" && <button type="button" className={icon} onClick={() => setEditing(item)} aria-label="Edit" title="Edit"><FiEdit2 /></button>}
+                  {active !== "Messages" && <button type="button" className={icon} onClick={() => open(item.id)} aria-label="Edit" title="Edit"><FiEdit2 /></button>}
                   {active !== "Home" && <button type="button" className={`${icon} text-red-500 hover:bg-red-500/10`} aria-label="Delete" title="Delete"
-                    onClick={() => setRemoving({ target: `${section.path}/${item.id}`, label: String(item[section.title] ?? item.id) })}><FiTrash2 /></button>}
+                    onClick={() => open(item.id, true)}><FiTrash2 /></button>}
                 </div>
               </motion.li>
             ))}
@@ -166,52 +157,16 @@ export default function AdminDashboard() {
       )}
 
       {active === "Messages" && items.length > 0 && (
-        <button type="button" className={`${ghost} mt-4 text-red-500`} onClick={() => setRemoving({ target: "/api/messages/all", label: "ALL messages" })}><FiTrash2 /> Delete all messages</button>
+        <button type="button" className={`${ghost} mt-4 text-red-500`} onClick={() => open("all", true)}><FiTrash2 /> Delete all messages</button>
       )}
 
-      {createPortal(<AnimatePresence>
-        {editing && (
-          <Modal key="edit" title={`${editing === "new" ? "Add to" : "Edit"} ${active}`} onClose={() => setEditing(null)}>
-            <Editor fields={section.fields} item={editing === "new" ? undefined : editing} onSave={save} notify={notify} />
-          </Modal>
-        )}
-        {removing && (
-          <Modal key="delete" title="Verify delete" onClose={() => setRemoving(null)}>
-            <DeleteCheck {...removing} onDone={async () => { setRemoving(null); notify("Deleted"); await refresh(); }} />
-          </Modal>
-        )}
-        {toast && (
-          <motion.div key={toast.id} role="status" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }}
-            className={`fixed bottom-6 right-6 z-[95] max-w-sm rounded-xl px-5 py-3 text-sm font-medium text-white shadow-2xl ${toast.ok ? "bg-emerald-600" : "bg-red-600"}`}>{toast.msg}</motion.div>
-        )}
-      </AnimatePresence>, document.querySelector("[data-theme]") ?? document.body)}
+      {toast && <div role="status" className={`fixed bottom-6 right-6 z-[95] max-w-sm rounded-xl px-5 py-3 text-sm font-medium text-white shadow-2xl ${toast.ok ? "bg-emerald-600" : "bg-red-600"}`}>{toast.msg}</div>}
     </main>
   );
 }
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[90] grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
-      <motion.div role="dialog" aria-modal="true" aria-label={title} initial={{ scale: 0.92, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 20 }} transition={{ type: "spring", damping: 24, stiffness: 280 }}
-        className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[var(--page-border)] bg-[var(--page-bg)] p-6 shadow-2xl">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-semibold">{title}</h2>
-          <button type="button" className={icon} onClick={onClose} aria-label="Close"><FiX /></button>
-        </div>
-        {children}
-      </motion.div>
-    </motion.div>
-  );
-}
-
 // Lists are edited one item per line, so an item may contain commas.
-function Editor({ fields, item, onSave, notify }: { fields: Field[]; item?: Item; onSave: (values: Record<string, Value>) => Promise<void>; notify: (msg: string, ok?: boolean) => void }) {
+export function Editor({ fields, item, onSave, notify }: { fields: Field[]; item?: Item; onSave: (values: Record<string, Value>) => Promise<void>; notify: (msg: string, ok?: boolean) => void }) {
   const [form, setForm] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map(([key]) => [key, [item?.[key] ?? ""].flat().join("\n")])));
   const [busy, setBusy] = useState(false);
@@ -261,7 +216,7 @@ function Editor({ fields, item, onSave, notify }: { fields: Field[]; item?: Item
   );
 }
 
-function DeleteCheck({ target, label, onDone }: { target: string; label: string; onDone: () => Promise<void> }) {
+export function DeleteCheck({ target, label, onDone }: { target: string; label: string; onDone: () => Promise<void> }) {
   const [question, setQuestion] = useState("");
   const [password, setPassword] = useState("");
   const [answer, setAnswer] = useState("");

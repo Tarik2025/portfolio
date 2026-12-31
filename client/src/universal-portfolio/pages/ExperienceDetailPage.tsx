@@ -1,3 +1,4 @@
+import { AdminControls } from "../components/AdminControls";
 import { ArrowLeft } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
@@ -27,6 +28,7 @@ export default function ExperienceDetailPage() {
       <PageHero eyebrow={`${experience.period}${experience.location ? ` · ${experience.location}` : ""}`} title={experience.company} accent={experience.role} description={experience.summary} visual="wave" image={experience.company.toLowerCase().includes("emmes") ? heroImages.emmes : heroImages.experience} breadcrumbs={[{ label: "Experience", to: "/experience" }]}/>
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-[.72fr_1.28fr] lg:px-8">
         <aside className="h-fit rounded-3xl border border-[var(--page-border)] bg-[var(--page-panel)] p-6">
+          <div className="mb-4"><AdminControls section="internships" id={experience.slug} /></div>
           <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--page-accent)]">Role details</p>
           <h2 className="mt-3 text-lg font-semibold">{experience.role}</h2>
           <p className="mt-1 text-xs text-[var(--page-muted)]">{experience.period}</p>

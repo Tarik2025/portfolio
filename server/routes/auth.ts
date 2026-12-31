@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const rateLimit = require("express-rate-limit");
 const sql = require("../db");
 const auth = require("../middleware");
+const { getDeleteQuestion } = require("../delete-guard");
 
 const router = express.Router();
 
@@ -71,6 +72,9 @@ router.post("/login", loginLimiter, async (req, res) => {
     res.status(500).json({ success: false, msg: "Server error" });
   }
 });
+
+// GET /api/auth/delete-question - Admin
+router.get("/delete-question", auth, getDeleteQuestion);
 
 // GET /api/auth/check
 router.get("/check", auth, (req, res) => {

@@ -1,7 +1,8 @@
-import { useState } from "react";
-import axios from "axios";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { motion } from "framer-motion";
+import { FiEye, FiEyeOff, FiLock, FiMail, FiShield } from "react-icons/fi";
 import api from "../api";
 
 interface LoginResponse {
@@ -10,6 +11,8 @@ interface LoginResponse {
   msg?: string;
 }
 
+const input = "w-full rounded-xl border border-[var(--page-border)] bg-[var(--page-bg)]/60 py-3 pl-11 pr-12 text-sm outline-none transition focus:border-[var(--page-accent)] focus:ring-4 focus:ring-[var(--page-accent-soft)]";
+
 export default function AdminLogin() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
@@ -17,8 +20,8 @@ export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setError("");
     setLoading(true);
     try {
@@ -27,51 +30,40 @@ export default function AdminLogin() {
         localStorage.setItem("token", res.data.token);
         navigate("/admin/dashboard");
       }
-    } catch (error: unknown) {
-      const message = axios.isAxiosError<LoginResponse>(error) ? error.response?.data?.msg : undefined;
+    } catch (failure: unknown) {
+      const message = axios.isAxiosError<LoginResponse>(failure) ? failure.response?.data?.msg : undefined;
       setError(message || "Login failed");
     }
     setLoading(false);
   };
 
   return (
-    <div className="flex items-center justify-center min-h-[70vh] px-4">
-      <div className="w-full max-w-md bg-[#001428]/90 border border-cyan-500/20 rounded-2xl p-8 shadow-xl shadow-cyan-500/10">
-        <h2 className="text-2xl font-bold text-cyan-400 text-center mb-6">🔐 Admin Login</h2>
-        {error && (
-          <div className={`px-4 py-2 rounded-lg text-sm text-center mb-4 border ${
-            error.includes("locked") || error.includes("Too many")
-              ? "bg-orange-900/30 border-orange-500/50 text-orange-400"
-              : "bg-red-900/30 border-red-500/50 text-red-400"
-          }`}>{error}</div>
-        )}
+    <main className="relative grid min-h-[75vh] place-items-center overflow-hidden px-4 py-16">
+      <motion.div aria-hidden="true" className="absolute size-[34rem] rounded-full bg-[var(--page-accent-soft)] blur-3xl" animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }} transition={{ duration: 14, repeat: Infinity }} />
+      <motion.div initial={{ opacity: 0, y: 40, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", damping: 20 }}
+        className="relative w-full max-w-md rounded-3xl border border-[var(--page-border)] bg-[var(--page-panel)] p-8 shadow-2xl backdrop-blur-xl">
+        <motion.span initial={{ rotate: -90, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ delay: 0.2, type: "spring" }}
+          className="mx-auto grid size-16 place-items-center rounded-2xl bg-[var(--page-accent)] text-[var(--page-bg)] shadow-lg"><FiShield size={28} /></motion.span>
+        <h1 className="mt-5 text-center text-2xl font-semibold">Admin sign in</h1>
+        <p className="mb-6 mt-1 text-center text-xs text-[var(--page-muted)]">Manage your portfolio content.</p>
+        {error && <motion.p role="alert" key={error} initial={{ x: -12 }} animate={{ x: [-12, 10, -6, 3, 0] }} className="mb-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 text-center text-sm text-red-500">{error}</motion.p>}
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="text-sm text-gray-300 mb-1 block">Email</label>
-            <input type="email" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
-              className="w-full bg-white/5 border border-cyan-500/30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition"
-              placeholder="Admin Email" autoComplete="email" />
+          <label className="relative block">
+            <span className="sr-only">Email</span>
+            <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--page-muted)]" />
+            <input type="email" required autoComplete="email" placeholder="Admin email" className={input} value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
+          </label>
+          <div className="relative">
+            <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--page-muted)]" />
+            <input type={showPassword ? "text" : "password"} required autoComplete="current-password" placeholder="Password" aria-label="Password" className={input} value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} />
+            <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--page-accent)]">{showPassword ? <FiEyeOff /> : <FiEye />}</button>
           </div>
-          <div>
-            <label htmlFor="admin-password" className="text-sm text-gray-300 mb-1 block">Password</label>
-            <div className="relative">
-              <input id="admin-password" type={showPassword ? "text" : "password"} required value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
-                className="w-full bg-white/5 border border-cyan-500/30 rounded-lg px-4 pr-20 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition"
-                placeholder="Password" autoComplete="current-password" />
-              <button type="button" onClick={() => setShowPassword(visible => !visible)}
-                aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}
-                aria-controls="admin-password"
-                className="absolute inset-y-0 right-0 rounded-r-lg px-4 text-sm font-medium text-cyan-300 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
-                {showPassword ? "Hide" : "Show"}
-              </button>
-            </div>
-          </div>
-          <button type="submit" disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-xl hover:scale-[1.02] transition-transform shadow-lg shadow-cyan-500/30 disabled:opacity-50 disabled:hover:scale-100">
-            {loading ? "Logging in..." : "Login"}
-          </button>
+          <motion.button type="submit" disabled={loading} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full rounded-xl bg-[var(--page-accent)] py-3 font-semibold text-[var(--page-bg)] shadow-lg disabled:opacity-50">
+            {loading ? "Signing in…" : "Sign in"}
+          </motion.button>
         </form>
-      </div>
-    </div>
+      </motion.div>
+    </main>
   );
 }

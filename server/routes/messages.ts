@@ -2,6 +2,8 @@ import express from "express";
 const rateLimit = require("express-rate-limit");
 const sql = require("../db");
 const auth = require("../middleware");
+const { encrypt, decrypt } = require("../field-crypto");
+const { requireDeleteSecret } = require("../delete-guard");
 
 const router = express.Router();
 
@@ -28,7 +30,7 @@ router.post("/", rateLimit({
       return res.status(400).json({ success: false, msg: "Message must be at least 5 characters" });
     }
 
-    await sql`INSERT INTO "Message" (name, email, message) VALUES (${name.trim()}, ${email.trim()}, ${message.trim()})`;
+    await sql`INSERT INTO "Message" (name, email, message) VALUES (${encrypt(name.trim())}, ${encrypt(email.trim())}, ${encrypt(message.trim())})`;
     res.status(201).json({ success: true, msg: "Message sent successfully!" });
   } catch (err) {
     console.error("Message save error:", err);
@@ -40,7 +42,7 @@ router.post("/", rateLimit({
 router.get("/", auth, async (req, res) => {
   try {
     const messages = await sql`SELECT * FROM "Message" ORDER BY "createdAt" DESC`;
-    res.json({ success: true, data: messages });
+    res.json({ success: true, data: messages.map((row: Record<string, string>) => ({ ...row, name: decrypt(row.name), email: decrypt(row.email), message: decrypt(row.message) })) });
   } catch (err) {
     console.error("Fetch messages error:", err);
     res.status(500).json({ success: false, msg: "Error fetching messages" });
@@ -58,7 +60,7 @@ router.put("/:id/read", auth, async (req, res) => {
 });
 
 // DELETE /api/messages/all - Admin: delete all (specific path to avoid conflicts)
-router.delete("/all", auth, async (req, res) => {
+router.delete("/all", auth, requireDeleteSecret, async (req, res) => {
   try {
     await sql`DELETE FROM "Message"`;
     res.json({ success: true });
@@ -68,7 +70,7 @@ router.delete("/all", auth, async (req, res) => {
 });
 
 // DELETE /api/messages/:id - Admin: delete one
-router.delete("/:id", auth, async (req, res) => {
+router.delete("/:id", auth, requireDeleteSecret, async (req, res) => {
   try {
     await sql`DELETE FROM "Message" WHERE id = ${req.params.id}`;
     res.json({ success: true });

@@ -1,6 +1,7 @@
 import express from "express";
 const sql = require("../db");
 const auth = require("../middleware");
+const { requireDeleteSecret } = require("../delete-guard");
 
 const router = express.Router();
 
@@ -45,7 +46,7 @@ router.put("/:id", auth, async (req, res) => {
 });
 
 // DELETE /api/internships/:id - Admin
-router.delete("/:id", auth, async (req, res) => {
+router.delete("/:id", auth, requireDeleteSecret, async (req, res) => {
   try {
     await sql`DELETE FROM "Internship" WHERE id = ${req.params.id}`;
     res.json({ success: true });

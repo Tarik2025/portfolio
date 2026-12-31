@@ -12,6 +12,7 @@ const ExperienceDetailPage = lazy(() => import("../pages/ExperienceDetailPage"))
 const ProjectsPage = lazy(() => import("../pages/ProjectsPage"));
 const ProjectDetailPage = lazy(() => import("../pages/ProjectDetailPage"));
 const CertificationsPage = lazy(() => import("../pages/CertificationsPage"));
+const CertificationDetailPage = lazy(() => import("../pages/CertificationDetailPage"));
 const AchievementsPage = lazy(() => import("../pages/AchievementsPage"));
 const ContactPage = lazy(() => import("../pages/ContactPage"));
 const EducationPage = lazy(() => import("../pages/EducationPage"));
@@ -50,6 +51,7 @@ export default function PageTransition() {
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
             <Route path="/certifications" element={<CertificationsPage />} />
+            <Route path="/certifications/:slug" element={<CertificationDetailPage />} />
             <Route path="/achievements" element={<AchievementsPage />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/search" element={<SearchPage />} />

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { HeroImage } from "../data/heroImages";
+import { useThemeName } from "./ThemeProvider";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -21,6 +22,7 @@ const visuals: Record<NonNullable<PageHeroProps["visual"]>, string> = {
 };
 
 export default function PageHero({ eyebrow, title, accent, description, breadcrumbs, visual = "sun", image }: PageHeroProps) {
+  const theme = useThemeName();
   return (
     <section className="relative isolate overflow-hidden border-b border-[var(--page-border)]">
       <div className={`absolute inset-0 -z-10 ${visuals[visual]}`} aria-hidden="true" />
@@ -46,7 +48,7 @@ export default function PageHero({ eyebrow, title, accent, description, breadcru
         {image && (
           <motion.figure initial={{ opacity: 0, scale: 0.92, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.7, delay: 0.18 }} className="group relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-panel)] shadow-2xl shadow-slate-900/10">
             <div className="overflow-hidden">
-              <img src={image.src} alt={image.alt} width={840} height={840} className="aspect-square w-full object-cover object-[center_42%] transition-transform duration-700 group-hover:scale-105" />
+              <img src={image.themed?.[theme] ?? image.src} alt={image.alt} width={840} height={840} className="aspect-square w-full object-cover object-[center_42%] transition-transform duration-700 group-hover:scale-105" />
             </div>
             <figcaption className="px-5 py-4 text-[10px] leading-5 text-[var(--page-muted)]">
               {image.caption}

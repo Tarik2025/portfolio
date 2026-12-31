@@ -1,4 +1,8 @@
+import type { ThemeName } from "./types";
+
 export interface HeroImage {
+  /** Replaces src for the active theme. */
+  themed?: Record<ThemeName, string>;
   src: string;
   alt: string;
   caption: string;
@@ -21,13 +25,14 @@ export const heroImages = {
     },
   },
   skills: {
-    src: "/images/computing-nasa.jpg",
-    alt: "A row of processors in NASA's Discover supercomputer",
-    caption: "Discover supercomputer. Illustrative computing image.",
-    credit: {
-      label: "NASA / Pat Izzo",
-      href: "https://images.nasa.gov/details/GSFC_20171208_Archive_e002032",
+    src: "/photos/skills-morning.jpg",
+    themed: {
+      morning: "/photos/skills-morning.jpg",
+      afternoon: "/photos/skills-afternoon.jpg",
+      night: "/photos/skills-night.jpg",
     },
+    alt: "A laptop with source code on its screen",
+    caption: "Writing code.",
   },
   experience: {
     src: "/images/clinical-research-team.png",

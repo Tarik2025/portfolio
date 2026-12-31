@@ -9,8 +9,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-[var(--page-fg)] text-[var(--page-bg)] shadow-lg shadow-slate-950/15 hover:-translate-y-0.5 hover:opacity-85",
-        soft: "border border-slate-900/10 bg-white/65 text-slate-800 hover:border-teal-500/45 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10",
-        ghost: "text-current hover:bg-slate-900/5 dark:hover:bg-white/10",
+        soft: "border border-[var(--page-border)] bg-[var(--page-panel)] text-[var(--page-fg)] hover:border-[var(--page-accent)]",
+        ghost: "text-current hover:bg-[var(--page-accent-soft)]",
       },
       size: {
         default: "px-5",

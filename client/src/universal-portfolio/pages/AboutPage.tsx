@@ -25,7 +25,7 @@ export default function AboutPage() {
         <div>
           <SectionHeading eyebrow="Background" title="From engineering foundations" accent="to software development." />
           <p className="text-sm leading-7 text-[var(--page-muted)]">I started in Electronics and Communication Engineering, where problem-solving moved between theory, code, and practical constraints. Over time, software became the place where those interests met: building interfaces, automating repeatable work, and exploring what machine learning can do with real data.</p>
-          <p className="mt-4 text-sm leading-7 text-[var(--page-muted)]">Today, I’m a Software Engineer Intern at Emmes Group, contributing to clinical technology workflows. My earlier analytics and research internships introduced me to data work and computer vision; they continue to shape my thoughtful, user-focused approach to software.</p>
+          <p className="mt-4 text-sm leading-7 text-[var(--page-muted)]">Today, I’m a Software Development Intern at Emmes Group, contributing to clinical technology workflows. My earlier analytics and research internships introduced me to data work and computer vision; they continue to shape my thoughtful, user-focused approach to software.</p>
           <ApiResourceView
             state={state}
             resource="education"

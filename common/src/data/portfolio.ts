@@ -16,9 +16,9 @@ export const experiences = [
   {
     slug: "emmes-group",
     company: "Emmes Group",
-    role: "Software Engineer Intern",
-    period: "Current",
-    location: "Clinical technology",
+    role: "Software Development Intern",
+    period: "Feb 2026 – Present",
+    location: "Bangalore, Karnataka",
     summary:
       "Contributing to clinical trial software across EDC and RTSM workflows, with a focus on reliable interfaces, APIs, automation, and accessibility.",
     contributions: [

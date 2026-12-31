@@ -154,6 +154,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       </div>
     </ThemeContext.Provider>);
 }
+// Safe outside the provider, for components that only need to pick an asset.
+export function useThemeName(): ThemeName {
+    return useContext(ThemeContext)?.theme ?? "morning";
+}
 export function useTheme(): ThemeContextValue {
     const context = useContext(ThemeContext);
     if (!context)

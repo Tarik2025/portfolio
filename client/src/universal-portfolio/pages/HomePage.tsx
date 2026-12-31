@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import SkillIcon from "../components/SkillIcon";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
@@ -56,7 +57,7 @@ export default function HomePage() {
       <section className="relative mx-auto grid min-h-[calc(100svh-64px)] max-w-7xl items-center gap-8 overflow-hidden px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_.95fr] md:py-20 lg:px-8">
         <div className="relative z-10">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--page-border)] bg-[var(--page-panel)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--page-muted)]">
-            <span className="size-1.5 animate-pulse rounded-full bg-emerald-500"/> Software Engineer Intern · Emmes Group
+            <span className="size-1.5 animate-pulse rounded-full bg-emerald-500"/> Software Development Intern · Emmes Group
           </motion.div>
           <h1 ref={heading} aria-label="Mahammad Tarik." className="max-w-3xl text-[clamp(2.5rem,14vw,3.75rem)] font-semibold leading-[.92] tracking-[-.08em] sm:text-7xl lg:text-[6.6rem]">
             <span className="font-editorial font-normal italic text-[var(--page-accent)]">Mahammad</span><br />Tarik.
@@ -100,7 +101,7 @@ export default function HomePage() {
         <ApiResourceView state={skills.state} resource="skills" isEmpty={(items) => items.length === 0} emptyMessage="No skills have been added to the portfolio yet." onRetry={skills.retry}>
           {(items) => <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {items.slice(0, 8).map((skill, index) => (<Link key={skill.slug} to="/skills" className="group rounded-2xl border border-[var(--page-border)] bg-[var(--page-panel)] p-4 transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex items-center justify-between"><span className="grid size-9 place-items-center rounded-xl text-sm font-bold" style={{ backgroundColor: `${skill.color}20`, color: skill.color }}>{skill.name.slice(0, 2)}</span><span className="text-[9px] uppercase tracking-widest text-[var(--page-muted)]">{skill.category}</span></div>
+                <div className="flex items-center justify-between"><SkillIcon name={skill.name} category={skill.category} color={skill.color} /><span className="text-[9px] uppercase tracking-widest text-[var(--page-muted)]">{skill.category}</span></div>
                 <p className="mt-4 text-sm font-semibold">{skill.name}</p>
                 <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--page-accent)]">View skills <ArrowUpRight size={12}/></span>
                 {index === 0 && <span className="sr-only">Featured</span>}

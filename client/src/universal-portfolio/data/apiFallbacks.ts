@@ -11,7 +11,7 @@ import {
 
 export const fallbackHomeContent: HomeContent = {
   greeting: "Hello, I'm Mahammad Tarik",
-  typingText: "Software Engineer Intern · Emmes Group",
+  typingText: "Software Development Intern · Emmes Group",
   subtitle: "Software Engineer",
   description:
     "I’m Mahammad Tarik, a software engineer focused on building reliable products, clear systems, and accessible user experiences.",

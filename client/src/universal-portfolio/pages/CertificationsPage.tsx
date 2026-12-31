@@ -1,17 +1,15 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Award, ExternalLink } from "lucide-react";
-import CertificateDialog from "../components/CertificateDialog";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import ApiResourceView from "../components/ApiResourceView";
 import { getCertifications } from "../../services/portfolioApi";
-import type { Certification } from "../data/types";
+import { certificationSlug } from "../data/certificationSlug";
 import { useApiResource } from "../hooks/useApiResource";
 import { heroImages } from "../data/heroImages";
 import { fallbackCertifications } from "../data/apiFallbacks";
 
 export default function CertificationsPage() {
-  const [selectedCertification, setSelectedCertification] = useState<Certification | null>(null);
   const { state, retry } = useApiResource(getCertifications, fallbackCertifications);
 
   return (
@@ -51,9 +49,8 @@ export default function CertificationsPage() {
                   return (
                     <article key={certification.id ?? certification.title} className="flex flex-col overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-panel)]">
                 {certificateHref ? (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCertification(certification)}
+                    <Link
+                      to={`/certifications/${certificationSlug(certification.title)}`}
                       className="group relative block h-48 w-full overflow-hidden bg-[var(--page-accent-soft)] text-left"
                       aria-label={`View ${certification.title} certificate`}
                     >
@@ -66,7 +63,7 @@ export default function CertificationsPage() {
                       </div>
                     )}
                     <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-slate-950/60 text-white backdrop-blur"><ExternalLink size={13} /></span>
-                  </button>
+                  </Link>
                 ) : (
                   <div className="grid h-48 place-items-center bg-[var(--page-accent-soft)] text-[var(--page-accent)]"><Award size={28} /></div>
                 )}
@@ -79,7 +76,7 @@ export default function CertificationsPage() {
                   <div className="mt-4 flex flex-wrap gap-1.5" aria-label={`Skills associated with ${certification.title}`}>
                     {certification.skills.map((skill) => <span key={skill} className="rounded-full border border-[var(--page-border)] px-2.5 py-1 text-[9px]">{skill}</span>)}
                   </div>
-                  {certificateHref && <button type="button" onClick={() => setSelectedCertification(certification)} className="mt-5 inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--page-accent)] hover:underline">View certificate <ArrowUpRight size={13} /></button>}
+                  {certificateHref && <Link to={`/certifications/${certificationSlug(certification.title)}`} className="mt-5 inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--page-accent)] hover:underline">View certificate <ArrowUpRight size={13} /></Link>}
                 </div>
                     </article>
                   );
@@ -89,7 +86,6 @@ export default function CertificationsPage() {
           )}
         </ApiResourceView>
       </section>
-      <CertificateDialog certification={selectedCertification} onClose={() => setSelectedCertification(null)} />
     </main>
   );
 }

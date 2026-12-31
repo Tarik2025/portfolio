@@ -2,7 +2,7 @@ import { Terminal } from "lucide-react";
 
 const terminalLines = [
   { command: "$ whoami", value: "Mahammad Tarik" },
-  { command: "$ role", value: "Software Engineer Intern" },
+  { command: "$ role", value: "Software Development Intern" },
   { command: "$ company", value: "Emmes Group" },
   { command: "$ toolkit", value: "React · TypeScript · GraphQL · Playwright · AWS" },
 ];

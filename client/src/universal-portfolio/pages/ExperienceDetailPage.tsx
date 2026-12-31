@@ -24,7 +24,7 @@ export default function ExperienceDetailPage() {
     if (!experience) return <Navigate to="/experience" replace />;
     return (<main>
       {state.status === "fallback" && <ApiResourceView state={state} resource="experience" isEmpty={() => false} emptyMessage="" onRetry={retry}>{() => null}</ApiResourceView>}
-      <PageHero eyebrow={`${experience.period}${experience.location ? ` · ${experience.location}` : ""}`} title={experience.company} accent={experience.role} description={experience.summary} visual="wave" image={heroImages.experience} breadcrumbs={[{ label: "Experience", to: "/experience" }]}/>
+      <PageHero eyebrow={`${experience.period}${experience.location ? ` · ${experience.location}` : ""}`} title={experience.company} accent={experience.role} description={experience.summary} visual="wave" image={experience.company.toLowerCase().includes("emmes") ? heroImages.emmes : heroImages.experience} breadcrumbs={[{ label: "Experience", to: "/experience" }]}/>
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-[.72fr_1.28fr] lg:px-8">
         <aside className="h-fit rounded-3xl border border-[var(--page-border)] bg-[var(--page-panel)] p-6">
           <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--page-accent)]">Role details</p>

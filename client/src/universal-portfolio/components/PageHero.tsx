@@ -50,10 +50,11 @@ export default function PageHero({ eyebrow, title, accent, description, breadcru
             <div className="overflow-hidden">
               <img src={image.themed?.[theme] ?? image.src} alt={image.alt} width={840} height={840} className="aspect-square w-full object-cover object-[center_42%] transition-transform duration-700 group-hover:scale-105" />
             </div>
-            <figcaption className="px-5 py-4 text-[10px] leading-5 text-[var(--page-muted)]">
-              {image.caption}
-              {image.credit && <> <a href={image.credit.href} target="_blank" rel="noreferrer" className="font-semibold text-[var(--page-accent)] underline underline-offset-2">{image.credit.label}</a></>}
-            </figcaption>
+            {image.credit && (
+              <figcaption className="px-5 py-3 text-right text-[10px]">
+                <a href={image.credit.href} target="_blank" rel="noreferrer" className="font-semibold text-[var(--page-accent)] underline underline-offset-2">{image.credit.label}</a>
+              </figcaption>
+            )}
           </motion.figure>
         )}
       </div>

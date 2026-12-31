@@ -34,10 +34,25 @@ export const heroImages = {
     alt: "A laptop with source code on its screen",
     caption: "Writing code.",
   },
+  emmes: {
+    src: "/photos/emmes-morning.jpg",
+    themed: {
+      morning: "/photos/emmes-morning.jpg",
+      afternoon: "/photos/emmes-afternoon.jpg",
+      night: "/photos/emmes-night.jpg",
+    },
+    alt: "A team working on laptops and notes, or a city lit at night",
+    caption: "Building software for clinical trials.",
+  },
   experience: {
-    src: "/images/clinical-research-team.png",
-    alt: "Clinical research team collaborating",
-    caption: "Clinical research team.",
+    src: "/photos/experience-morning.jpg",
+    themed: {
+      morning: "/photos/experience-morning.jpg",
+      afternoon: "/photos/experience-afternoon.jpg",
+      night: "/photos/experience-night.jpg",
+    },
+    alt: "A team working together with laptops, or an office building lit at night",
+    caption: "Teamwork and applied engineering.",
   },
   projects: {
     src: "/images/projects/embedded.jpeg",

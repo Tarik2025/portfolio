@@ -217,7 +217,8 @@ export async function getCertifications(): Promise<Certification[]> {
     title: record.title,
     issuer: record.issuer,
     summary: record.points.join(" "),
-    image: record.image || undefined,
+    // A PDF cannot be shown in an <img>; it is opened through verificationHref instead.
+    image: record.image && !record.image.toLowerCase().endsWith(".pdf") ? record.image : undefined,
     imageAlt: record.title,
     verificationHref: record.image || undefined,
     skills: record.tools

@@ -15,6 +15,8 @@ const helmet = require("helmet");
 const morgan = require("morgan");
 
 const app = express();
+// Render sits behind one proxy; without this every visitor shares one rate limit.
+app.set("trust proxy", 1);
 
 app.use(morgan("dev"));
 app.use(helmet({ crossOriginResourcePolicy: false, contentSecurityPolicy: false }));

@@ -6,6 +6,6 @@
     "dev:client": "cd client && npm run dev",
     "build": "cd server && npm run build && cd ../client && npm run build",
     "start": "cd server && npm start",
-    "install:all": "cd common && npm install && cd ../server && npm install && cd ../client && npm install"
+    "install:all": "cd common && npm install --include=dev && cd ../server && npm install --include=dev && cd ../client && npm install --include=dev"
   }
 }
